@@ -23,8 +23,24 @@ def currency_option():
     except ValueError:
         print("Amount must be a number.")
         return
+    # Guard clause 1
+    if amount<=0:
+        print("Amount must be positive.")
+        return
+
     from_cur = input("From currency (example: USD, INR, GBP): ").strip().upper()
     to_cur = input("To currency (example: USD, INR, GBP): ").strip().upper()
+
+    # Guard clause 2
+    if not from_cur or not to_cur:
+        print("Enter correct From currency" if not from_cur else "Enter correct To currency")
+        return
+
+    # Guard Clause 3
+    if from_cur == to_cur:
+        print("Same currency conversion results same amount")
+        print(f"{amount} {from_cur} = {amount} {to_cur}")
+        return
 
     # 2. calling convert_currency inside try/except
     try:
